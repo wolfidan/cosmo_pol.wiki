@@ -18,3 +18,9 @@ I highly suggest to use [Anaconda](https://repo.continuum.io/archive/Anaconda2-4
 Start by installing my other library [_pycosmo_](https://github.com/wolfidan/pycosmo) which is required to read the input COSMO files. Check the wiki to see how to install it. Most of the dependencies of *cosmo_pol* are also dependencies of *pycosmo*.
 
 Then the only additional required dependency is [Py-ART](http://arm-doe.github.io/pyart/), a well known library for radar processing. 
+
+Once the dependencies have been installed simply download the source code and run
+
+```
+sudo python setup.py install
+```

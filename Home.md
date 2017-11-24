@@ -58,4 +58,7 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
 
 * radar: section with all radar properties
     * coords: MANDATORY, coordinates of the radar as a 3 element tuple (lat, lon, alt), where lat and lon are in degrees and the altitude is in meters
-
+    * range: the maximum range of the radars, in meters, default is 150000 meters
+    * radial_resolution: the distance between two consecutive radar gates in meters, default is 500 meters
+    * FFT_length: the length of the FFT window used for the Doppler spectrum in number of bins, default is 256 bins
+    * sensitivity: the sensitivity of the radar, three ways of specifying it are possible. The first is just a single value of reflectivity factor, ex. 14 dBZ, which means that all simulated radar observables will be removed if the reflectivity at that point is lower than the sensitivity.

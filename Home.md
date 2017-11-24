@@ -19,7 +19,7 @@ Start by installing my other library [_pycosmo_](https://github.com/wolfidan/pyc
 
 Then the only additional required dependency is [Py-ART](http://arm-doe.github.io/pyart/), a well known library for radar processing. 
 
-Once the dependencies have been installed simply download the source code and run
+Once the dependencies have been installed simply download the source code, go to the root directory, and run
 
 ```
 sudo python setup.py install

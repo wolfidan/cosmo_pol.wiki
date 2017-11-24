@@ -41,6 +41,7 @@ radar:
     FFT_length: 128
     sensitivity: [-15,10000]
     3dB_beamwidth: 1.
+    antenna_speed: 0.2
 integration:
     scheme: 1
     nh_GH: 5
@@ -65,4 +66,4 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * sensitivity: the sensitivity of the radar, three ways of specifying it are possible. The first is just a single value of reflectivity factor, ex. 14 dBZ, which means that all simulated radar observables will be removed if the reflectivity at that point is lower than the sensitivity. The second way is a tuple (amplitude, distance), where amplitude is a reflectivity factor in dBZ at a specified distance in meters. The third way is a tuple (sensitivity, gain, snr), where sensitivity is antenna sensitivity in dBm, gain, the total radar gain in dBm and snr, the desired signal-to-noise ratio (in dB). The default is [-5 dBZ, 10000 m]
     * 3dB_beamwidth: the 3dB beamwidth of the radar antenna in degrees, used for integration over the antenna pattern, the default is 1 degree.
     * K_squared: the value of |Kw|<sup>2</sup> used in the computation of the reflectivity factor. The default (if no value is provided) is 0.93. IMPORTANT, if you leave a blank (i.e. K_squared: ), the value of |Kw|<sup>2</sup> will be computed based on the specified radar frequency, at 10°C for liquid water.
-
+    * antenna_speed: the angular velocity of the radar's antenna motion in rad/sec, default is 0.2 rad/sec. This is used only for correction the Doppler spectrum for broadening due to antenna rotation, if _antenna_correction_ = 1 in the _doppler_ section.

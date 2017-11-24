@@ -60,5 +60,7 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * coords: MANDATORY, coordinates of the radar as a 3 element tuple (lat, lon, alt), where lat and lon are in degrees and the altitude is in meters
     * range: the maximum range of the radars, in meters, default is 150000 meters
     * radial_resolution: the distance between two consecutive radar gates in meters, default is 500 meters
+    * PRI: pulse repetition interval in mS, i.e. the time between two consecutive pulses, is used to derive the width of the velocity bins in the Doppler spectrum
     * FFT_length: the length of the FFT window used for the Doppler spectrum in number of bins, default is 256 bins
-    * sensitivity: the sensitivity of the radar, three ways of specifying it are possible. The first is just a single value of reflectivity factor, ex. 14 dBZ, which means that all simulated radar observables will be removed if the reflectivity at that point is lower than the sensitivity.
+    * sensitivity: the sensitivity of the radar, three ways of specifying it are possible. The first is just a single value of reflectivity factor, ex. 14 dBZ, which means that all simulated radar observables will be removed if the reflectivity at that point is lower than the sensitivity. The second way is a tuple (amplitude, distance), where amplitude is a reflectivity factor in dBZ at a specified distance in meters. The third way is a tuple (sensitivity, gain, snr), where sensitivity is antenna sensitivity in dBm, gain, the total radar gain in dBm and snr, the desired signal-to-noise ratio (in dB)
+

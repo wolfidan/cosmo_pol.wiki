@@ -2,4 +2,12 @@
 
 ### Description
 
-_cosmo_pol_ is a forward polarimetric radar operator for the COSMO numerical weather prediction (NWP) model, able to simulate measurements of radar reflectivity at horizontal polarization, differential reflectivity as well as specific differential phase shift and Doppler variables for ground based or spaceborne radar scans. The operator includes a new Doppler scheme, which allows to estimate the full Doppler spectrum, as well a melting scheme which allows to represent the very specific polarimetric signature of melting hydrometeors. In addition, the operator is adapted to both the operational one-moment microphysical scheme of COSMO and its more advanced two-moment scheme. 
+_cosmo_pol_ is a forward polarimetric radar operator for the COSMO numerical weather prediction (NWP) model. Its main specifies are the following.
+
+* Simulates measurements of *radar reflectivity at horizontal polarization*, *differential reflectivity*, *specific differential phase shift* and *Doppler variables*
+* Takes into account _attenuation_, _atmospheric refraction_, _beam-broadening_,  and _partial beam-blocking_
+* Works for *ground based or spaceborne* (GPM-DPR satellite radar) radar scans
+* Includes a *new Doppler scheme*, which allows to estimate the full Doppler spectrum
+* Includes a *melting scheme* which allows to represent the very specific polarimetric signature of melting hydrometeors.
+*Works for both the *one-moment* and *two-moment* microphysical parameterizations of COSMO
+

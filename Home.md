@@ -11,3 +11,7 @@ _cosmo_pol_ is a forward polarimetric radar operator for the COSMO numerical wea
 * Includes a *melting scheme* which allows to represent the very specific polarimetric signature of melting hydrometeors.
 *Works for both the *one-moment* and *two-moment* microphysical parameterizations of COSMO
 
+### Installation
+
+I highly suggest to use Anaconda as a python distribution. 
+Start by installing my other library _pycosmo_ which is required to read the input COSMO files. Check the wiki to see how to install it.

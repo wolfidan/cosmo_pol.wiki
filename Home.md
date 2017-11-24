@@ -54,3 +54,8 @@ doppler:
     scheme: 1 
 ```
 
+All fields where MANDATORY is specified, are mandatory (no joke). So if you give no value, an error will be returned. All others are optional and a default value will be provided if they are missing or if you give an invalid value.
+
+* radar: section with all radar properties
+    * coords: MANDATORY, coordinates of the radar as a 3 element tuple (lat, lon, alt), where lat and lon are in degrees and the altitude is in meters
+

@@ -24,3 +24,33 @@ Once the dependencies have been installed simply download the source code, go to
 ```
 sudo python setup.py install
 ```
+
+### Define the user configuration
+
+To simulate radar variables, you first need to create a configuration file in a .yml format. Below is an example of such a file. All entries will be commented later.
+
+```
+radar:
+    coords: [46.04079, 8.83321,1604]
+    type: ground
+    frequency: 35.6
+    range: 95000
+    radial_resolution: 500
+    PRI: 700
+    K_squared: 0.93
+    FFT_length: 128
+    sensitivity: [-15,10000]
+    3dB_beamwidth: 1.
+integration:
+    scheme: 1
+    nh_GH: 5
+    nv_GH: 9
+    weight_threshold: 0.999
+refraction:
+    scheme: 1
+attenuation:
+    correction: 1
+doppler:
+    scheme: 1 
+```
+

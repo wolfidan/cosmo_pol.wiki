@@ -59,6 +59,7 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
 
 * _radar_: section with all radar properties
     * _coords_: MANDATORY, coordinates of the radar as a 3 element tuple (lat, lon, alt), where lat and lon are in degrees and the altitude is in meters
+    * _frequency: MANDATORY, frequency of the radar in GHz
     * _range_: the maximum range of the radars, in meters, default is 150000 meters
     * _radial_resolution_: the distance between two consecutive radar gates in meters, default is 500 meters
     * _PRI_: pulse repetition interval in mS, i.e. the time between two consecutive pulses, is used to derive the width of the velocity bins in the Doppler spectrum
@@ -67,3 +68,5 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _3dB_beamwidth_: the 3dB beamwidth of the radar antenna in degrees, used for integration over the antenna pattern, the default is 1 degree.
     * _K_squared_: the value of |Kw|<sup>2</sup> used in the computation of the reflectivity factor. The default (if no value is provided) is 0.93. IMPORTANT, if you leave a blank (i.e. K_squared: ), the value of |Kw|<sup>2</sup> will be computed based on the specified radar frequency, at 10°C for liquid water.
     * _antenna_speed_: the angular velocity of the radar's antenna motion in rad/sec, default is 0.2 rad/sec. This is used only for correction the Doppler spectrum for broadening due to antenna rotation, if _antenna_correction_ = 1 in the _doppler_ section.
+* _refraction_: section for specificities of the atmospheric refraction estimation, currently just one parameter...
+    * _scheme_: The scheme to be used, 1 = 4/3 Earth radius scheme, 2 = ODE method of Zeng and Blahak (2014), if the ODE method is used, then all variables needed to compute the atmospheric refractivity (pressure, vapour contentration and temperature) must be present in the provided COSMO GRIB file.

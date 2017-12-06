@@ -82,4 +82,4 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _motion_correction_: For _scheme_ == 3 only (full Doppler spectrum). Specify if the computed spectrum should be corrected (broadened) for antenna motion effects. This requires to provided a valid value of _antenna_speed_ in the _radar_ section. Default is 0 (False)
 * _microphysics_: section for specificities of the hydrometeor microphysics parameterization
     * _with_melting_: Whether or not to use the melting scheme, in which the co-existence of snow and/or graupel and rain implies the presence of melting hydrometeors, with a very specific polarimetric signature. Default is 0 (False).
-    *_with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).
+    * _with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).

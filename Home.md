@@ -53,6 +53,7 @@ attenuation:
     correction: 1
 doppler:
     scheme: 1 
+    motion_correction: 1
 ```
 
 All fields where MANDATORY is specified, are mandatory (no joke). So if you give no value, an error will be returned. All others are optional and a default value will be provided if they are missing or if you give an invalid value. Note that the orders of the specified options does not import.
@@ -68,7 +69,7 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _3dB_beamwidth_: the 3dB beamwidth of the radar antenna in degrees, used for integration over the antenna pattern, the default is 1 degree.
     * _K_squared_: the value of |Kw|<sup>2</sup> used in the computation of the reflectivity factor. The default (if no value is provided) is 0.93. IMPORTANT, if you leave a blank (i.e. K_squared: ), the value of |Kw|<sup>2</sup> will be computed based on the specified radar frequency, at 10°C for liquid water.
     * _antenna_speed_: the angular velocity of the radar's antenna motion in rad/sec, default is 0.2 rad/sec. This is used only for correction the Doppler spectrum for broadening due to antenna rotation, if _antenna_correction_ = 1 in the _doppler_ section.
-* _refraction_: section for specificities of the atmospheric refraction estimation, currently just one parameter...
+* _refraction_: section for the specificities of the atmospheric refraction estimation
     * _scheme_: The scheme to be used, 1 = 4/3 Earth radius scheme, 2 = ODE method of Zeng and Blahak (2014), if the ODE method is used, then all variables needed to compute the atmospheric refractivity (pressure, vapour contentration and temperature) must be present in the provided COSMO GRIB file. Default is 1 (4/3)
 * _integration_: section for specificities of the antenna power density quadrature integration
     * _scheme_: the quadrature method to be used, there are several implemented methods, but I recommend only two of them: 1, the standard Gauss-Hermite quadrature where the antenna diagram is supposed to be Gaussian and 'ml': which is the standard Gauss-Hermite quadrature but with oversampling at the melting layer edges, which helps to avoid numerical artefacts due to the sharp transitions at the melting layer edges.
@@ -77,5 +78,8 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _weight_threshold_: To improve the computation speed, the number of quadrature points to be used can be limited with this parameter. _weight_threshold_ is a number between 0 and 1, which defines the number of quadrature points to be used, based on their relative weight, i.e. a value of 0 implies that no point will be used, 1 that all points are used, 0.4 that only the 40% of points with the highest weights will be used, 0.9 that the 90% of all points with the highest weights are used, and so on. Default is 1, because this method is NOT recommended, as the importance of a quadrature point depends not only on its weight but also and mostly on the precipitation along the corresponding radial.
 * _doppler_: section for specificities of the estimation of Doppler variables
     * _scheme_:  The method to be used for the estimation of Doppler variables: 1 is a simple unweighted estimation of the average Doppler velocity, 2 is a relectivity weighted estimation of the average Doppler velocity, finally 3 is the full Doppler scheme, where the Doppler spectrum is returned at every radar gate (the average Doppler velocity is returned as well). Default is 1
-    * _turbulence_correction_: For _scheme_ == 3 only (full Doppler spectrum). Specify if the computed spectrum should be corrected (broadened) for turbulence effects. This requires the variable EDR (Eddy Dissipitation Rate) to be be present in the provided COSMO file, otherwise it will not be applied.
-    * _motion_correction_: For _scheme_ == 3 only (full Doppler spectrum). Specify if the computed spectrum should be corrected (broadened) for antenna motion effects. This requires to provided a valid value of _antenna_speed_ in the _radar_ section.
+    * _turbulence_correction_: For _scheme_ == 3 only (full Doppler spectrum). Specify if the computed spectrum should be corrected (broadened) for turbulence effects. This requires the variable EDR (Eddy Dissipitation Rate) to be be present in the provided COSMO file, otherwise it will not be applied. Default is 0 (False)
+    * _motion_correction_: For _scheme_ == 3 only (full Doppler spectrum). Specify if the computed spectrum should be corrected (broadened) for antenna motion effects. This requires to provided a valid value of _antenna_speed_ in the _radar_ section. Default is 0 (False)
+* _microphysics_: section for specificities of the hydrometeor microphysics parameterization
+    * _with_melting_: Whether or not to use the melting scheme, in which the co-existence of snow and/or graupel and rain implies the presence of melting hydrometeors, with a very specific polarimetric signature. Default is 0 (False).
+    *_with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).

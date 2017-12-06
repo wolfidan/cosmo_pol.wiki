@@ -4,7 +4,7 @@
 
 _cosmo_pol_ is a forward polarimetric radar operator for the COSMO numerical weather prediction (NWP) model. Unfortunately it only works in Linux. Its main specifies are the following.
 
-* Simulates measurements of *radar reflectivity at horizontal polarization*, *differential reflectivity*, *specific differential phase shift* and *Doppler variables*
+* Simulates measurements of *radar reflectivity at horizontal polarization* (ZH), *differential reflectivity* (ZDR), *specific differential phase shift* (KDP) and *Doppler variables* (RVEL and/or Doppler spectrum)
 * Takes into account _attenuation_, _atmospheric refraction_, _beam-broadening_,  and _partial beam-blocking_
 * Works for *ground based or spaceborne* (GPM-DPR satellite radar) radar scans
 * Includes a *new Doppler scheme*, which allows to estimate the full Doppler spectrum
@@ -54,6 +54,10 @@ attenuation:
 doppler:
     scheme: 1 
     motion_correction: 1
+microphysics:
+    with_melting: 1
+    with_ice_crystals: 1
+    with_attenuation: 1
 ```
 
 All fields where MANDATORY is specified, are mandatory (no joke). So if you give no value, an error will be returned. All others are optional and a default value will be provided if they are missing or if you give an invalid value. Note that the orders of the specified options does not import.
@@ -83,3 +87,4 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
 * _microphysics_: section for specificities of the hydrometeor microphysics parameterization
     * _with_melting_: Whether or not to use the melting scheme, in which the co-existence of snow and/or graupel and rain implies the presence of melting hydrometeors, with a very specific polarimetric signature. Default is 0 (False).
     * _with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).
+    * _with_attenuation_: Whether or not to consider attenuation for ZH and ZDR. Default is 1 (True).

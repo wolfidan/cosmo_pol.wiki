@@ -88,3 +88,4 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _with_melting_: Whether or not to use the melting scheme, in which the co-existence of snow and/or graupel and rain implies the presence of melting hydrometeors, with a very specific polarimetric signature. Default is 0 (False).
     * _with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).
     * _with_attenuation_: Whether or not to consider attenuation for ZH and ZDR. Default is 1 (True).
+    * _scattering_: Defines the scattering lookup tables used to retrieve the scattering properties of hydrometeors. 

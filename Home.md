@@ -59,7 +59,7 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
 
 * _radar_: section with all radar properties
     * _coords_: MANDATORY, coordinates of the radar as a 3 element tuple (lat, lon, alt), where lat and lon are in degrees and the altitude is in meters
-    * _frequency: MANDATORY, frequency of the radar in GHz
+    * _frequency_: MANDATORY, frequency of the radar in GHz
     * _range_: the maximum range of the radars, in meters, default is 150000 meters
     * _radial_resolution_: the distance between two consecutive radar gates in meters, default is 500 meters
     * _PRI_: pulse repetition interval in mS, i.e. the time between two consecutive pulses, is used to derive the width of the velocity bins in the Doppler spectrum

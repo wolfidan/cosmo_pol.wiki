@@ -24,7 +24,7 @@ Once the dependencies have been installed simply download the source code, go to
 ```
 sudo python setup.py install
 ```
-You then need to add the scattering lookup tables. They are available [here](https://enacshare.epfl.ch/f6LYotawm7dxq5VXEvbpC8B3zMA9SjR), in a rather large (14 Gb) tar file, that you need to uncompress in the cosmo_pol installation folder (by default this should be in 
+You then need to add the scattering lookup tables. They are available [here](https://enacshare.epfl.ch/fnKfSwyhg3ELXtAYzHaQkWicVGbvu89), in a rather large (14 Gb) tar file, that you need to uncompress in the cosmo_pol installation folder (by default this should be in 
 <_anaconda_path_>/envs/<_name_of_virtualenv_>/lib/python3.6/site-packages/cosmo_pol/lookup/. Please contact me if the link above is dead.
 
 ### Define the user configuration

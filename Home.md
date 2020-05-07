@@ -90,4 +90,20 @@ All fields where MANDATORY is specified, are mandatory (no joke). So if you give
     * _with_melting_: Whether or not to use the melting scheme, in which the co-existence of snow and/or graupel and rain implies the presence of melting hydrometeors, with a very specific polarimetric signature. Default is 0 (False).
     * _with_ice_crystals_: Whether or not to consider ice crystals in the scattering simulation. Default is 1 (True).
     * _with_attenuation_: Whether or not to consider attenuation for ZH and ZDR. Default is 1 (True).
-    * _scattering_: Defines the scattering lookup tables used to retrieve the scattering properties of hydrometeors. 
+    * _scattering_: Defines the scattering lookup tables used to retrieve the scattering properties of hydrometeors.
+
+To use the radar operator follow this example:
+
+```python
+from cosmo_pol import RadarOperator
+radop = RadarOperator(options_file='config.yml')
+cfile = '/ltedata/Daniel/cfiles_COSMO/lmConstPara_1158x774_0.01_20160106.grib'
+radop.load_model_file('/data/cosmo_runs_monika/inlaf201708020015', cfilename = cfile)
+ppi = radop.get_PPI(elevations = 1) # For PPI, for all azimuths from 0 to 360  with a step of 3DB beamwidth (as specified in config file)
+rhi = radop.get_RHI(elevations = np.arange(0,90,3), azimuth = 10) # For RHI, for certain elevations only
+
+gpm_file = '2B-CS-MXPOLCH.GPM.DPRGMI.CORRA2015.20170209-S233714-E233814.016776.V04A.HDF5'
+gpm = radop.get_GPM_swath(gpm_file, band = 'Ku')
+```
+
+ 
